@@ -15,9 +15,11 @@ import {
   getSpacingLayoutRows,
   getSpacingScaleRows,
 } from './tokenRows';
+import { usePageTitle } from '../../lib/usePageTitle';
 import './AllTokensPage.css';
 
 export function AllTokensPage() {
+  usePageTitle('All tokens');
   return (
     <Flexbox direction="column" gap="xl" className="all-tokens-page">
       <Flexbox direction="column" gap="sm">

@@ -13,36 +13,38 @@ export interface ComponentCardProps {
   compactPreview?: boolean;
 }
 
-// Renders the preview as a visual only — inert removes it from the tab order and
-// accessibility tree and blocks pointer/keyboard interaction, so a live component
-// (a button, a checkbox, a tooltip trigger) can't hijack the card's own click-to-navigate.
-function inertRef(node: HTMLDivElement | null) {
-  if (node) node.inert = true;
-}
+// React 18 has no typing for `inert`, so it's spread as a plain attribute.
+const INERT = { inert: '' } as Record<string, string>;
 
+// Stretched-link card: the component name is the card's only link, and its
+// ::after (see ComponentCard.css) stretches the click area over the whole card.
+// The link is never wrapped around the live preview, because a link can't
+// contain buttons, inputs or switches. The preview is `inert`: it keeps
+// rendering and animating, but is out of the tab order and the accessibility
+// tree and ignores pointer input, so clicks fall through to the link.
 export function ComponentCard({ slug, name, description, preview, compactPreview }: ComponentCardProps) {
   return (
-    <NavLink to={`/components/${slug}`} className="component-card-link">
-      <motion.div whileHover={{ y: -4 }} transition={{ duration: 0.15 }}>
-        <Card className="component-card">
-          <div
-            className={`component-card__preview${compactPreview ? ' component-card__preview--compact' : ''}`}
-            ref={inertRef}
-          >
-            {preview}
-          </div>
-          <CardContent>
-            <Text as="h3" styleAs="label">
+    <motion.div className="component-card-motion" whileHover={{ y: -4 }} transition={{ duration: 0.15 }}>
+      <Card className="component-card">
+        <div
+          className={`component-card__preview${compactPreview ? ' component-card__preview--compact' : ''}`}
+          {...INERT}
+        >
+          {preview}
+        </div>
+        <CardContent>
+          <Text as="h3" styleAs="label">
+            <NavLink to={`/components/${slug}`} className="component-card__link">
               {name}
+            </NavLink>
+          </Text>
+          {description && (
+            <Text styleAs="caption" className="component-card__description">
+              {description}
             </Text>
-            {description && (
-              <Text styleAs="caption" className="component-card__description">
-                {description}
-              </Text>
-            )}
-          </CardContent>
-        </Card>
-      </motion.div>
-    </NavLink>
+          )}
+        </CardContent>
+      </Card>
+    </motion.div>
   );
 }

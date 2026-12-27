@@ -1,12 +1,14 @@
 import { Card, CardContent, CardHeader, Flexbox, Tag, Text } from '@aknishi/akds-reactkit';
 import { OpenInNewIcon } from '@aknishi/akds-icons';
 import { CodeBlock } from '../../components/docs/CodeBlock';
-import { packages } from '../../content/packages';
+import { packages, packageCountWord } from '../../content/packages';
 import { storybookDocsUrl } from '../../content/storybook';
+import { usePageTitle } from '../../lib/usePageTitle';
 import './PackagesPage.css';
 
 
 export function PackagesPage() {
+  usePageTitle('Packages');
   return (
     <Flexbox direction="column" gap="xl" className="packages-page">
       <Flexbox direction="column" gap="sm">
@@ -14,7 +16,7 @@ export function PackagesPage() {
           Packages
         </Text>
         <Text styleAs="body" className="packages-page__lede">
-          AKDS is published as four independent, versioned packages under the <code>@aknishi</code> npm scope. Use
+          AKDS is published as {packageCountWord} independent, versioned packages under the <code>@aknishi</code> npm scope. Use
           only what you need.
         </Text>
       </Flexbox>

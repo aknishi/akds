@@ -1,5 +1,6 @@
 {
   "installCommand": "npm install",
   "buildCommand": "bash scripts/vercel-build.sh",
-  "outputDirectory": "apps/website/dist"
+  "outputDirectory": "apps/website/dist",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }

@@ -1,39 +1,46 @@
 import { Avatar, Button, Card, CardContent, Switch, Tag } from '@aknishi/akds-reactkit';
 import './ShowcaseMarquee.css';
 
-function MarqueeItems() {
+// React 18 has no typing for `inert`, so it's spread as a plain attribute.
+// The second copy of the items exists only so the scroll can loop seamlessly:
+// aria-hidden keeps screen readers from reading every item twice, and inert
+// takes its live Button/Switch out of the tab order.
+const DUPLICATE_ATTRS = { 'aria-hidden': 'true', inert: '' } as Record<string, string>;
+
+function MarqueeItems({ duplicate = false }: { duplicate?: boolean }) {
+  const cardProps = duplicate ? DUPLICATE_ATTRS : undefined;
   return (
     <>
-      <Card className="showcase-marquee__card">
+      <Card className="showcase-marquee__card" {...cardProps}>
         <CardContent>
           <Button appearance="solid" emphasis="accented">
             Button
           </Button>
         </CardContent>
       </Card>
-      <Card className="showcase-marquee__card">
+      <Card className="showcase-marquee__card" {...cardProps}>
         <CardContent>
           <Switch label="Switch" defaultChecked />
         </CardContent>
       </Card>
-      <Card className="showcase-marquee__card">
+      <Card className="showcase-marquee__card" {...cardProps}>
         <CardContent>
           <Tag variant="success">Tag</Tag>
         </CardContent>
       </Card>
-      <Card className="showcase-marquee__card">
+      <Card className="showcase-marquee__card" {...cardProps}>
         <CardContent>
           <Avatar name="Ada Lovelace" />
         </CardContent>
       </Card>
-      <Card className="showcase-marquee__card">
+      <Card className="showcase-marquee__card" {...cardProps}>
         <CardContent>
           <Button appearance="bordered" emphasis="neutral">
             Bordered
           </Button>
         </CardContent>
       </Card>
-      <Card className="showcase-marquee__card">
+      <Card className="showcase-marquee__card" {...cardProps}>
         <CardContent>
           <Tag variant="warning">Warning</Tag>
         </CardContent>
@@ -54,7 +61,7 @@ export function ShowcaseMarquee() {
     <div className="showcase-marquee" role="presentation">
       <div className="showcase-marquee__track">
         <MarqueeItems />
-        <MarqueeItems />
+        <MarqueeItems duplicate />
       </div>
     </div>
   );

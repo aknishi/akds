@@ -3,11 +3,13 @@ import { OpenInNewIcon } from '@aknishi/akds-icons';
 import { CodeBlock } from '../../components/docs/CodeBlock';
 import { packages } from '../../content/packages';
 import { STORYBOOK_URL } from '../../content/storybook';
+import { usePageTitle } from '../../lib/usePageTitle';
 import './GettingStartedPage.css';
 
 const reactkit = packages[0];
 
 export function GettingStartedPage() {
+  usePageTitle('Getting started');
   return (
     <Flexbox direction="column" gap="xl" className="getting-started-page">
       <Flexbox direction="column" gap="sm">

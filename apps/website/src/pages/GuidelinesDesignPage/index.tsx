@@ -13,6 +13,7 @@ import {
 import { TokenSwatch } from '../../components/docs/TokenSwatch';
 import { DoDontPanel } from '../../components/docs/DoDontPanel';
 import { staggerContainer, staggerItem } from '../../lib/motion';
+import { usePageTitle } from '../../lib/usePageTitle';
 import './GuidelinesDesignPage.css';
 
 
@@ -39,6 +40,7 @@ const ELEVATION_LEVELS = Object.keys(elevation).filter((key) => key !== 'none') 
 >;
 
 export function GuidelinesDesignPage() {
+  usePageTitle('Design guidelines');
   return (
     <Flexbox direction="column" gap="xl" className="design-guidelines-page">
       <Flexbox direction="column" gap="sm">

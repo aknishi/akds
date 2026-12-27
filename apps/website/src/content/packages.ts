@@ -71,3 +71,12 @@ npm run dev`,
     storybookId: 'create-akds-app-overview--docs',
   },
 ];
+
+const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+
+/**
+ * The number of packages as a lowercase word ("five"), for copy like
+ * "Five packages, one monorepo". Derived from `packages` so the copy can't go
+ * stale when one is added or removed; falls back to digits past twelve.
+ */
+export const packageCountWord = NUMBER_WORDS[packages.length] ?? String(packages.length);

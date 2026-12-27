@@ -9,13 +9,42 @@
   height: 100%;
 }
 
+/* Passes the grid row's height down to the Card (see the website CLAUDE.md). */
+.component-card-motion {
+  height: 100%;
+}
+
 .component-card {
+  position: relative;
   height: 100%;
   transition: box-shadow 150ms ease;
 }
 
-.component-card-link:hover .component-card {
+.component-card-link:hover .component-card,
+.component-card:has(.component-card__link:hover) {
   box-shadow: var(--akds-elevation-md);
+}
+
+/* ── Stretched link ────────────────────────────────────────────────────── */
+.component-card__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.component-card__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* The ring goes on the card, not on the small title link. */
+.component-card__link:focus-visible {
+  outline: none;
+}
+
+.component-card:has(.component-card__link:focus-visible) {
+  outline: var(--akds-outline-focus);
+  outline-offset: var(--akds-outline-focus-offset);
 }
 
 .component-card__preview {
