@@ -11,7 +11,7 @@ import { FeatureGrid } from '../../components/marketing/FeatureGrid';
 import { TokenTeaser } from '../../components/marketing/TokenTeaser';
 import { PackageCard } from '../../components/marketing/PackageCard';
 import { ComponentCard } from '../../components/docs/ComponentCard';
-import { packages } from '../../content/packages';
+import { packages, packageCountWord } from '../../content/packages';
 import { componentRegistry } from '../../content/components/registry';
 import { usePrefersReducedMotion } from '../../lib/usePrefersReducedMotion';
 import { useAutoRestartInterval } from '../../lib/useAutoRestartInterval';
@@ -252,7 +252,7 @@ export function LandingPage() {
       <Section>
         <Flexbox direction="column" gap="sm" className="landing-section__intro">
           <Text as="h2" styleAs="h2">
-            Four packages, one monorepo
+            {packageCountWord.charAt(0).toUpperCase() + packageCountWord.slice(1)} packages, one monorepo
           </Text>
         </Flexbox>
         <div className="landing-section__spacer" />
