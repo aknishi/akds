@@ -3,10 +3,12 @@ import { OpenInNewIcon } from '@aknishi/akds-icons';
 import { CodeBlock } from '../../components/docs/CodeBlock';
 import { packages, packageCountWord } from '../../content/packages';
 import { storybookDocsUrl } from '../../content/storybook';
+import { usePageTitle } from '../../lib/usePageTitle';
 import './PackagesPage.css';
 
 
 export function PackagesPage() {
+  usePageTitle('Packages');
   return (
     <Flexbox direction="column" gap="xl" className="packages-page">
       <Flexbox direction="column" gap="sm">

@@ -7,6 +7,7 @@ import { ComponentPreviewFrame } from '../../components/docs/ComponentPreviewFra
 import { CodeBlock } from '../../components/docs/CodeBlock';
 import { PropsTable } from '../../components/docs/PropsTable';
 import { DoDontPanel } from '../../components/docs/DoDontPanel';
+import { usePageTitle } from '../../lib/usePageTitle';
 import './ComponentDocPage.css';
 
 
@@ -15,6 +16,7 @@ const REPO_BASE = 'https://github.com/aknishi/akds/tree/main';
 export function ComponentDocPage() {
   const { slug } = useParams();
   const entry = slug ? getComponentBySlug(slug) : undefined;
+  usePageTitle(entry ? entry.name : 'Component not found');
 
   if (!entry) {
     return (

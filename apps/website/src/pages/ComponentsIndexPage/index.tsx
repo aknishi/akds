@@ -4,9 +4,11 @@ import { ComponentCard } from '../../components/docs/ComponentCard';
 import { componentRegistry } from '../../content/components/registry';
 import { CATEGORY_ORDER } from '../../content/components/types';
 import { staggerContainer, staggerItem } from '../../lib/motion';
+import { usePageTitle } from '../../lib/usePageTitle';
 import './ComponentsIndexPage.css';
 
 export function ComponentsIndexPage() {
+  usePageTitle('Components');
   const categorized = CATEGORY_ORDER.map((category) => ({
     category,
     items: componentRegistry.filter((entry) => entry.category === category),

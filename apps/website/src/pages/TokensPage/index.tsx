@@ -2,6 +2,7 @@ import { primitiveColors, spacing, typography, elevation, breakpoints } from '@a
 import { Card, CardContent, Divider, Flexbox, Text } from '@aknishi/akds-reactkit';
 import { CodeBlock } from '../../components/docs/CodeBlock';
 import { TokenSwatch } from '../../components/docs/TokenSwatch';
+import { usePageTitle } from '../../lib/usePageTitle';
 import './TokensPage.css';
 
 const PRIMITIVE_SCALES = Object.keys(primitiveColors).filter(
@@ -30,6 +31,7 @@ const ELEVATION_LEVELS = Object.keys(elevation).filter((key) => key !== 'none') 
 >;
 
 export function TokensPage() {
+  usePageTitle('Token architecture');
   return (
     <Flexbox direction="column" gap="xl" className="tokens-page">
       <Flexbox direction="column" gap="sm">

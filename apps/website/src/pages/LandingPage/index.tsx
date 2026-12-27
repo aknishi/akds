@@ -17,6 +17,7 @@ import { usePrefersReducedMotion } from '../../lib/usePrefersReducedMotion';
 import { useAutoRestartInterval } from '../../lib/useAutoRestartInterval';
 import { useAutoPress } from '../../lib/useAutoPress';
 import { AUTO_LOOP_INTERVAL_MS, AUTO_LOOP_STAGGER_MS } from '../../content/components/autoLoopTiming';
+import { usePageTitle } from '../../lib/usePageTitle';
 import './LandingPage.css';
 import '../../styles/gradients.css';
 
@@ -196,6 +197,7 @@ const GUIDELINE_LINKS = [
 ];
 
 export function LandingPage() {
+  usePageTitle();
   const [heroRevealed, setHeroRevealed] = React.useState(false);
 
   return (

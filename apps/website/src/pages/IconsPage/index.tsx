@@ -3,6 +3,7 @@ import * as Icons from '@aknishi/akds-icons';
 import type { IconColor, IconSize } from '@aknishi/akds-icons';
 import { Divider, Flexbox, Text, TextInput } from '@aknishi/akds-reactkit';
 import { CodeBlock } from '../../components/docs/CodeBlock';
+import { usePageTitle } from '../../lib/usePageTitle';
 import './IconsPage.css';
 
 type IconComponent = React.ComponentType<{ size?: IconSize; color?: IconColor }>;
@@ -15,6 +16,7 @@ const ICON_ENTRIES = Object.entries(Icons)
   .sort(([a], [b]) => a.localeCompare(b));
 
 export function IconsPage() {
+  usePageTitle('Icons');
   const [query, setQuery] = React.useState('');
   const filtered = ICON_ENTRIES.filter(([name]) => name.toLowerCase().includes(query.toLowerCase()));
 

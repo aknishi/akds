@@ -4,6 +4,7 @@ import { SettingsIcon } from '@aknishi/akds-icons';
 import { CodeBlock } from '../../components/docs/CodeBlock';
 import { ComponentPreviewFrame } from '../../components/docs/ComponentPreviewFrame';
 import { usePrefersReducedMotion } from '../../lib/usePrefersReducedMotion';
+import { usePageTitle } from '../../lib/usePageTitle';
 import './GuidelinesAccessibilityPage.css';
 
 
@@ -19,6 +20,7 @@ function ReducedMotionStatus() {
 }
 
 export function GuidelinesAccessibilityPage() {
+  usePageTitle('Accessibility guidelines');
   return (
     <Flexbox direction="column" gap="xl" className="a11y-guidelines-page">
       <Flexbox direction="column" gap="sm">
