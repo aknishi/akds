@@ -58,7 +58,7 @@
   font-size: clamp(var(--akds-font-size-xl), 2vw + 1rem, var(--akds-font-size-4xl));
   font-weight: var(--akds-font-weight-bold);
   letter-spacing: var(--akds-font-letter-spacing-wider);
-  color: var(--akds-primitive-color-neutral-700);
+  color: var(--akds-color-text-primary-default);
 }
 
 .hero__subhead {
