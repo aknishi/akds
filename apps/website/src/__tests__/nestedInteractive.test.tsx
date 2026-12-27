@@ -58,4 +58,25 @@ describe('no interactive elements nested in links or buttons', () => {
     expect(preview).toHaveAttribute('inert');
     expect(preview.closest('a')).toBeNull();
   });
+
+  it('hides the marquee duplicates from keyboard and assistive tech', async () => {
+    const { container } = renderRoute('/');
+    await screen.findAllByRole('heading', { level: 1 });
+    const cards = Array.from(container.querySelectorAll('.showcase-marquee__card'));
+    const half = cards.length / 2;
+    expect(cards.length).toBeGreaterThan(0);
+
+    cards.slice(0, half).forEach((card) => {
+      expect(card).not.toHaveAttribute('aria-hidden');
+      expect(card).not.toHaveAttribute('inert');
+    });
+    cards.slice(half).forEach((card) => {
+      expect(card).toHaveAttribute('aria-hidden', 'true');
+      expect(card).toHaveAttribute('inert');
+    });
+
+    // Each marquee item is exposed exactly once.
+    const marquee = container.querySelector<HTMLElement>('.showcase-marquee')!;
+    expect(within(marquee).getAllByRole('switch', { name: 'Switch' })).toHaveLength(1);
+  });
 });
